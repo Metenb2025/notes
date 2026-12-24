@@ -1,0 +1,557 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+% \input{../config/cover}
+\else
+\fi
+
+% 内容
+    \chapter{矩阵及其运算}
+    \section{矩阵的基本运算}
+    \subsection{矩阵的加法}
+    \begin{definition}
+        设有两个\textbf{同型}的矩阵$A=\left( a_{ij} \right) _{m\times n}\text{与}B=\left( b_{ij} \right) _{m\times n}$,规定矩阵A与B的和为:\[
+A+B=\left( a_{ij}+b_{ij} \right) _{m\times n}=\begin{bmatrix}
+	a_{11}+b_{11}&		\cdots&		a_{1n}+b_{1n}\\
+	\vdots&		\ddots&		\vdots\\
+	a_{m1}+b_{m1}&		\cdots&		a_{mn}+b_{mn}\\
+\end{bmatrix} 
+\]
+    \end{definition}
+        矩阵的加法满足以下运算律 \par 设A,B,C同型,则
+    \begin{itemize}
+        \item A+B=B+A;
+        \item (A+B)+C=A+(B+C).
+    \end{itemize}
+    \par 称$-A=\left(-a_{ij}\right) $为A的负矩阵,由此可定义矩阵的减法.
+    \subsection{矩阵的数乘}
+    \begin{definition}
+        设$A=\left( a_{ij} \right) _{m\times n}$,$\lambda \in \mathbb{R}$,规定矩阵的数乘运算为\[
+\lambda A=A\lambda =\left( \lambda a_{ij} \right) _{m\times n}=\begin{bmatrix}
+	\lambda a_{11}&		\cdots&		\lambda a_{1n}\\
+	\vdots&		\ddots&		\vdots\\
+	\lambda a_{m1}&		\cdots&		\lambda a_{mn}\\
+\end{bmatrix} 
+\]
+    \end{definition}
+    矩阵的数乘满足以下运算律 \par 设A,B均为$m \times n$矩阵,$\lambda$,$\mu$均为实数
+    \begin{itemize}
+        \item $\left( \lambda \mu \right) A=\lambda \left( \mu A \right) =\mu \left( \lambda A \right) ;$
+        \item $\left( \lambda \times \mu \right) A=\lambda A+\mu A;$
+        \item $\lambda \left( A+B \right) =\lambda A+\lambda B.$
+
+    \end{itemize}
+    \par 矩阵的加法运算和数乘运算统称为矩阵的\textbf{线性运算}.
+
+    \subsection{矩阵的乘法}
+    \begin{definition}
+        设$A=\left( a_{ij} \right) _{m\times n}$是一个$m \times n$矩阵,$B=\left( b_{ij} \right) _{n\times s}$是一个$n \times s$矩阵,规定矩阵A与B的乘积为一个$m \times s$矩阵$C=\left( c_{ij} \right) _{m\times s}$,其中\[
+c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots +a_{in}b_{nj}=\sum_{k=1}^n{a_{ik}b_{kj}}\left( i=1,2,\cdots ,m;j=1,2,\cdots ,s \right) 
+\]
+    \par 记作C=AB
+    \end{definition}
+    \par 矩阵的乘法满足以下运算律
+    \begin{itemize}
+        \item (AB)C=A(BC);
+        \item $\Lambda$(AB)=($\Lambda$A)B=A($\Lambda$B);
+        \item A(B+C)=AB+AC \par (A+B)C=AC+BC.
+    \end{itemize}
+    \begin{remark}
+        关于矩阵的乘法,需要注意:
+        \begin{itemize}
+            \item 矩阵的乘法不一定满足交换律;
+            \item 若AB=AC,当且仅当A可逆时有B=C;
+            \item 若AB=0,不一定能得到A=0或B=0.
+        \end{itemize}
+    \end{remark}
+    \par 利用矩阵乘法,我们可以将线性方程组改写成更简洁的形式.
+    \par 对于一般线性方程组\[
+\begin{cases}
+	a_{11}x_1+a_{12}x_2+ \cdots +a_{1n}x_n=b_1\\
+	a_{21}x_1+a_{22}x_2+ \cdots +a_{2n}x_n=b_2\\
+	 \cdots \  \cdots \  \cdots \  \cdots \\
+	a_{m1}x_1+a_{m2}x_2+ \cdots +a_{mn}x_n=b_m\\
+\end{cases} 
+\]
+    令$
+A=\begin{bmatrix}
+	a_{11}&		\cdots&		a_{1n}\\
+	\vdots&		\ddots&		\vdots\\
+	a_{m1}&		\cdots&		a_{mn}\\
+\end{bmatrix} 
+$,$
+b=\left[ \begin{array}{c}
+	b_1\\
+	\vdots\\
+	b_m\\
+\end{array} \right] 
+$,$
+x=\left[ \begin{array}{c}
+	x_1\\
+	\vdots\\
+	x_n\\
+\end{array} \right] 
+$,则线性方程组可表示为\[Ax=b\] \par 称为矩阵方程.
+    \par 若令$
+\alpha _j=\left[ \begin{array}{c}
+	a_{1j}\\
+	\vdots\\
+	a_{mj}\\
+\end{array} \right] 
+$
+    则线性方程组还可表示为\[
+x_1\alpha _1+x_2\alpha _2+\cdots +x_n\alpha _n=b
+\]
+    \par 称为向量方程.
+    \subsection{矩阵的乘幂}
+    \par 若A为$n$阶方阵(m=n),k为正整数,则$A^k$表示k个A的乘积.规定$A^0=E_n$(单位矩阵:主对角线元素全为1,其余元素全为0的$n$阶方阵).设k,l均为非负整数,则
+    \begin{itemize}
+        \item $A^k A^l=A^{k+l}=A^l A^k$
+        \item $\left(A^k\right)^l=A^{kl}$
+    \end{itemize}
+    \subsection{矩阵的迹}
+    \begin{definition}
+        $n$阶方阵$A=\left(a_{ij}\right)$的\textbf{迹(trace)}定义为A的主对角线元素之和,记作$\operatorname{tr}(A)$,\[
+tr\left( A \right) =a_{11}+a_{22}+\cdots +a_{nn}=\sum_{k=1}^n{a_{kk}}
+\]
+    \end{definition}
+    \begin{theorem}
+        设$A=\left( a_{ij} \right) _{m\times n},B=\left( b_{ij} \right) _{n\times m}$,则有\[\operatorname{tr}\left(AB\right)=\operatorname{tr}\left(BA\right)\]
+    \end{theorem}
+    \begin{proof}
+        \[
+tr\left( AB \right) =\sum_{k=1}^m{\left( \sum_{i=1}^n{a_{ki}b_{ik}} \right) =\sum_{i=1}^n{\left( \sum_{k=1}^m{a_{ik}b_{ki}} \right) =tr\left( BA \right)}}
+\]
+\par  Q.E.D.
+    \end{proof}
+    \begin{corollary}
+        多个矩阵的不改变循环顺序的乘积的迹相等.
+    \end{corollary}
+    \subsection{矩阵的转置}
+    \begin{definition}
+        将给定矩阵A的行作为不改变顺序的列,就可以得到A的\textbf{转置(transpose)}矩阵$A^T$
+    \end{definition}
+    若$A=A^T$,则称A为\textbf{对称矩阵},对称矩阵关于主对角线对称 \par 若$A^T=-A$,称A为\textbf{反称矩阵},反称矩阵的主对角线元素全为0
+    \par 矩阵的转置具有以下性质:
+    \begin{itemize}
+        \item $\left( A^T \right) ^T=A$;
+        \item $\left( A\pm B \right) ^T=A^T\pm B^T;$
+        \item $\left( \lambda A \right) ^T=\lambda A^T;$
+        \item $_{\left( AB \right) ^T=B^TA^T}$.
+    \end{itemize}
+
+    \section{分块矩阵及其运算}
+    \par 将矩阵A用若干条横、竖分隔线分成许多个小矩阵,每一个小矩阵称为A的\textbf{子矩阵}(子块),以子块为元素的形式上的矩阵称为\textbf{分块矩阵}.
+    \subsection{加法与数乘}
+    \par 若矩阵同型且被同样的分块,它们的和就是对应位置子块的和构成的矩阵.
+    \subsection{分块转置}
+    \par 分块矩阵的转置矩阵就是对\textbf{子块和分块矩阵}同时取转置后形成的矩阵.
+    \subsection{分块乘法}
+    \par 设A,B分别为$m \times n$矩阵,$n \times p$矩阵,将A分成$s \times r$矩阵,B分为$r \times t$矩阵\[
+A=\begin{bmatrix}
+	A_{11}&		\cdots&		A_{1r}\\
+	\vdots&		\ddots&		\vdots\\
+	A_{s1}&		\cdots&		A_{sr}\\
+\end{bmatrix} 
+,
+B=\begin{bmatrix}
+	B_{11}&		\cdots&		B_{1t}\\
+	\vdots&		\ddots&		\vdots\\
+	B_{r1}&		\cdots&		B_{rt}\\
+\end{bmatrix} 
+\]
+     \par 此时A,B加法可行,称为\textbf{一致分块},则\[
+AB=\begin{bmatrix}
+	C_{11}&		\cdots&		C_{1t}\\
+	\vdots&		\ddots&		\vdots\\
+	C_{s1}&		\cdots&		C_{st}\\
+\end{bmatrix} 
+\]
+    \par 其中,$C_{ij}=
+\sum_{k=1}^r{A_{ik}B_{kj},i=1,2, \cdots ,s;j=1,2, \cdots ,t.}
+$
+    \begin{remark}
+        一致分块法:对于两个矩阵相乘
+        \begin{itemize}
+            \item 左侧矩阵 \textbf{列分块}方式与右侧矩阵\textbf{行分块}方式一致;
+            \item 左侧矩阵与乘积矩阵的\textbf{行分块}方式一致;
+            \item 右侧矩阵与乘积矩阵的\textbf{列分块}方式一致.
+        \end{itemize}
+    \end{remark}
+    \subsection{利用分块法解决矩阵分析问题}
+    \begin{theorem}
+        若$m \times n$矩阵满足 $A^TA= \textbf{0} $,则$A= \textbf{0} $.
+    \end{theorem}
+    \begin{proof}
+        将矩阵A按列分块,即$A=\begin{bmatrix}
+	\alpha _1,&		\alpha _2,&		 \cdots ,&		\alpha _n\\
+\end{bmatrix} 
+$,故有\[
+A^TA=\left[ \begin{array}{c}
+	\alpha _{1}^{T}\\
+	\alpha _{2}^{T}\\
+	\vdots\\
+	\alpha _{n}^{T}\\
+\end{array} \right] \begin{bmatrix}
+	\alpha _1,&		\alpha _2,&		 \cdots \text{,}&		\alpha _n\\
+\end{bmatrix} =\begin{bmatrix}
+	\alpha _{1}^{T}\alpha _1&		\cdots&		\alpha _{1}^{T}\alpha _n\\
+	\vdots&		\ddots&		\vdots\\
+	\alpha _{n}^{T}\alpha _1&		\cdots&		\alpha _{n}^{T}\alpha _n\\
+\end{bmatrix} .
+\]
+     \par 观察主对角线元素,我们可以得到原矩阵A所有元素的平方和为0,故$A= \textbf{0} $.
+     \par 由此,我们很容易得到以下结论:
+     \par 若$\operatorname{tr}\left(A^TA\right)=0$,则$A= \textbf{0} $.
+     \par  Q.E.D.
+    \end{proof}
+    \section{逆矩阵}
+    \subsection{基本概念}
+    \par 由数的乘法中逆元的概念类比,我们可以定义矩阵的逆.
+    \begin{definition}
+        设$A$是$m \times n$矩阵,若存在矩阵$L_{n \times m},R_{n \times m}$,使得\[LA=E,AR=E,\] \par 则称$L,R$分别为$A$的\textbf{左逆}和\textbf{右逆}.
+        \par $A$存在左逆的充分必要条件是$A$列满秩,此时$n \leq m$;
+        \par $A$存在右逆的充分必要条件是$A$行满秩,此时$m \leq n.$
+    \end{definition}
+    \par 特别的,当$A$为方阵时,我们可以定义矩阵的逆.
+    \begin{definition}
+        若存在$n$阶方阵A,B使\[AB=BA=E\]
+        \par 此时,称B是A的\textbf{逆矩阵(inverse matrix)},简称逆阵,A的逆矩阵记作$A^{-1}$.
+        \par 可逆矩阵称为\textbf{非奇异矩阵},不可逆矩阵称为\textbf{奇异矩阵}.
+        \par 规定:零矩阵不可逆,单位阵的逆矩阵是它本身.
+    \end{definition}
+
+    \par 逆矩阵有以下事实:
+    \begin{itemize}
+        \item 可逆矩阵的逆矩阵唯一(反证法);
+        \item 可逆矩阵必为方阵(反证法:注意到两个乘积的阶数不同);
+        \item 对角阵(除主对角线上元素全为0的矩阵)$\varLambda $可逆当且仅当主对角线上元素均不为0;
+        \item 若$AB=E$,则一定有$BA=AB=E$.
+    \end{itemize}
+    \par 由逆矩阵的定义可知,逆矩阵可以应用于解方程组.
+    \begin{theorem}
+        若A是$n$阶可逆矩阵,
+        \begin{itemize}
+            \item 方程$Ax=b$有唯一解$x=A^{-1}b$
+            \item 方程$AX=B$有唯一解$X=A^{-1}B$
+        \end{itemize}
+    \end{theorem}
+    \par 可逆矩阵通常有三种求解方法:定义法,初等变换法,伴随矩阵法.
+    \par 利用逆矩阵求解问题时,一定要先判别\textbf{可逆性}.
+    \subsection{可逆矩阵的性质}
+    \begin{theorem}
+        若A为$n$阶方阵,则以下命题等价:
+        \begin{itemize}
+            \item A可逆;
+            \item $R\left(A\right)=n$(A满秩);
+            \item A的行最简形和标准形为单位阵E;
+            \item $Ax=0$只有零解,$Ax=b$有唯一解;
+            \item $\det\left(A\right)$不为0;
+            \item $A=P_1P_2 \cdots P_K$($P_i$为初等矩阵);
+            \item A有n个主元位置;
+            \item A的阶梯形有n个非零行;
+            \item A的列向量组和行向量组均线性无关;
+            \item A的n个本征值均不为零.
+        \end{itemize}
+    \end{theorem}
+    \par 方阵的逆矩阵满足以下运算律:
+    \par 若A,B为同阶可逆矩阵,$\lambda$ 为非零实数,则
+    \begin{itemize}
+        \item $A^{-1}$也可逆,且$A^{-1}$的逆为A;
+        \item $\left(\lambda A\right)^{-1}=\lambda^{-1} A^{-1}$;
+        \item AB可逆,且$\left(AB\right)^{-1}=B^{-1}A^{-1}$;
+        \item $A^T$可逆,且$\left(A^T\right)^{-1}=\left(A^{-1}\right)^T$.
+    \end{itemize}
+    \subsection{初等矩阵}
+    \par 把单位矩阵进行\textbf{一次}初等变换,得到的矩阵称为\textbf{初等矩阵}.
+    \par 可逆矩阵与初等矩阵间存在以下定理:
+    \begin{theorem}
+        $n$阶方阵A可逆当且仅当存在\textbf{有限个}初等矩阵$P_1,P_2, \cdots ,P_k$使得$A=P_1P_2 \cdots P_k$
+    \end{theorem}
+        \par 从而,我们可以定义矩阵等价.
+    \begin{definition}
+        对于$m \times n$矩阵$A$,若存在$P_m,Q_n$使得\[PAQ=B,\] \par 则称$A,B$\textbf{等价(相抵)}.
+    \end{definition}
+    \par 由此我们可以推出求解逆矩阵的初等变换法.
+    \begin{theorem}
+        初等变换法
+        \par $\left(A,E\right) \overset{r}{\sim} \left(E,A^{-1}\right)$;
+        \par $\left(A,B\right) \overset{r}{\sim} \left(E,A^{-1}B\right)$.
+    \end{theorem}
+    \par 在之前,我们引入了矩阵的等价关系,现在我们可以得到以下事实:
+    \begin{theorem}
+        矩阵的等价关系具有以下性质:\par 设A,B为$m \times n$矩阵
+        \begin{itemize}
+            \item $A \overset{r}{\sim} B\leftrightarrow$存在m阶可逆矩阵P使$PA=B$;
+            \item $A \overset{c}{\sim} B\leftrightarrow$存在$n$阶可逆矩阵Q使$AQ=B$;
+            \item $A \sim B\leftrightarrow PAQ=B.$
+        \end{itemize}
+    \end{theorem}
+    \par 根据上述初等变换内容,我们有如下定理:
+    \begin{theorem}
+        对任意$m \times n$矩阵A,可经过有限次初等变换化成其\textbf{标准形}矩阵\[
+N=\begin{bmatrix}
+	E_r&		\textbf{0}\\
+	\textbf{0}&		\textbf{0}\\
+\end{bmatrix} 
+\]
+    \par 亦即,存在初等矩阵$P_1 \cdots P_k$及$Q_1 \cdots Q_s$,使\[
+P_1 \cdots P_KAQ_1 \cdots Q_S=\begin{bmatrix}
+	E_r&		\textbf{0}\\
+	\textbf{0}&		\textbf{0}\\
+\end{bmatrix} 
+\] \par 其中r为A的秩.
+    \end{theorem}
+
+    \par 矩阵的标准形由m,n,r唯一确定,则等价矩阵一定具有相同的标准形,我们可以得到以下推论:
+    \begin{corollary}
+        对$m \times n$矩阵A,B有
+        \begin{itemize}
+            \item 存在可逆矩阵P,Q使$
+PAQ=\begin{bmatrix}
+	E_r&		\textbf{0}\\
+	\textbf{0}&		\textbf{0}\\
+\end{bmatrix} 
+$;
+            \item $A \sim B$当且仅当$R\left(A\right)=R\left(B\right)$;
+            \item 若P,Q均为可逆矩阵,则$R\left(PAQ\right)=R\left(A\right)$;
+            \item $R\left(A\right)=R\left(A^T\right)$. 
+            \item (\textbf{左乘列满秩,乘积秩不变}) 若$AB=C$,A为列满秩矩阵,则$R\left(B\right)=R\left(C\right)$(将A化为标准形即可证);\par (\textbf{右乘行满秩,乘积秩不变}) 若$AB=C$,B为行满秩矩阵,则$R\left(A\right)=R\left(C\right)$(取转置后证明同上).
+        \end{itemize}
+    \end{corollary}
+    \section{方阵的行列式}
+    \subsection{基本概念}
+    在求解含两个方程的二元一次线性方程组的过程中,人们意识到其系数矩阵的行列式可以反映其解的情况,即上述方程组有唯一解的充分必要条件是\textbf{系数行列式不为零}.\par 由此人们受到启发,定义一个$n$阶系数行列式使含n个方程的n元线性方程组有唯一解的充分必要条件使它的系数行列式$\det\left(A\right)$不为零.\par 为了定义$n$阶行列式,我们首先定义n元排列的逆序数:
+    \begin{definition}
+        给定n个不同的正整数形成n元排列,不妨称从左到右按从小到大的顺序排列的一组数为标准排序.从n元排列中任取两个元素,若它们不符合标准排序,则称这一对数构成一个\textbf{逆序}. \par 一个排列中,逆序的总数称为\textbf{逆序数},用$\tau$表示.
+    \end{definition}
+    \par 逆序数为偶数的排列称为\textbf{偶排列},逆序数为奇数的排列称为\textbf{奇排列}.
+    \par 2阶、3阶行列式的展开式可以用逆序数表达,我们可以将这种表达方式推广到$n$阶行列式,由此我们便可以定义$n$阶行列式:
+     \begin{definition}
+        $n$阶\textbf{行列式(determinant)},即$n$阶矩阵$A=\left(a_{ij}\right)$的行列式规定为\[
+\left| \begin{matrix}
+	a_{11}&		a_{12}&		\cdots&		a_{1n}\\
+	a_{21}&		a_{22}&		\cdots&		a_{2n}\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	a_{n1}&		a_{n2}&		\cdots&		a_{nn}\\
+\end{matrix} \right|=\sum_{j_1 \cdots j_n}{\left( -1 \right) ^{\tau \left( j_1 \cdots j_n \right)}a_{1j_1} \cdots a_{nj_n}}
+\] \par 矩阵A的行列式记作$\det A$,$
+\left| A \right|
+$或D.
+\par 其中求和是指对n元排列求和 .
+     \end{definition}
+     \subsection{行列式按行(列)展开}
+     行列式的定义并不利于得到其展开式,我们更多通过另一种方式得到行列式的展开式.
+     \begin{definition}
+        设有$n$阶方阵$A=\left(a_{ij}\right)$.划掉元素$a_{ij}$所在的第i行和第j列后所得的n-1阶子矩阵,称为元素$a_{ij}$的\textbf{余子矩阵},用$A_{ij}$表示,余子矩阵对应的行列式称为\textbf{余子式}.\par 令$c_{ij}=\left(-1\right)^{i+j}\det A_{ij}$,称其为元素$a_{ij}$的\textbf{代数余子式}.
+     \end{definition}
+     \par 结合行列式的定义,我们可以得到:
+     \begin{theorem}
+        $n$阶行列式可以按任一行(列)展开,\par 按第i行展开为\[
+\det A=a_{i1}c_{i1}+a_{i2}c_{i2}+ \cdots +a_{in}c_{in}\left( i=1,2, \cdots ,n \right) 
+\]
+    \par 按第j列展开为\[
+\det A=a_{1j}c_{1j}+a_{2j}c_{2j}+ \cdots +a_{nj}c_{nj}\left( j=1,2, \cdots ,n \right) 
+\]
+
+     \end{theorem}
+     \par 由此,我们可以得到一些特殊类型行列式的展开式:
+     \begin{itemize}
+        \item 设存在对角阵$\varLambda _n$,则$det \varLambda _n =\lambda_1 \cdots \lambda_n$;
+        \item  设$
+\det F_n=\begin{bmatrix}
+	&		&		\lambda _1\\
+	&		\rotatebox{45}{$\cdots$}&		\\
+	\lambda _n&		&		\\
+\end{bmatrix} 
+$
+,则$
+\det F_n=\left( -1 \right) ^{\frac{n\left( n-1 \right)}{2}}\lambda _1 \cdots \lambda _n
+$;
+    \item 设下三角矩阵$
+L_n=\begin{bmatrix}
+	a_{11}&		&		&		\\
+	a_{21}&		a_{22}&		&		\\
+	\vdots&		\vdots&		\ddots&		\\
+	a_{n1}&		a_{n2}&		\cdots&		a_{nn}\\
+\end{bmatrix} 
+$,则$\det L_n =a_{11} \cdots a_{nn}$(对于上三角形矩阵有相同的结论).
+
+
+     \end{itemize}
+     \subsection{行列式的性质}
+     \begin{list}{\textbf{性质}}{由上述内容,我们可以得到下面这些行列式的性质,通常我们对行列式作行变换,以下性质大多数对列变换也成立,我们不做讨论.}
+        \item 1 (行变换性质) 设A为一个方阵,B是A经过三种初等行变换得到的矩阵,则 \par (1) $\det B=-\det A$(交叉变换); \par (2) $\det B=k\det A$(倍乘变换); \par (3) $\det B=\det A$(倍加变换).
+        \item 2 若行列式有两行对应元素\textbf{相同或成比例},则此行列式为0.
+        \item 3 若A为$n$阶方阵,则$\det A^T=\det A$.
+        \item 4 行列式可按行(列)拆分,以列分解为例:\[
+\left| \begin{matrix}
+	a+x&		b+y\\
+	c+z&		d+w\\
+\end{matrix} \right|=\left| \begin{matrix}
+	a&		b+y\\
+	c&		d+w\\
+\end{matrix} \right|+\left| \begin{matrix}
+	x&		b+y\\
+	z&		d+w\\
+\end{matrix} \right|
+\].
+    \item 5 $\det\left(A^{-1}\right)=\left(\det A\right)^{-1}$.
+    \item 6 方阵A可逆当且仅当$
+\det A\ne 0
+$.
+    \item 7 若A,B均为$n$阶方阵,则$\det\left(AB\right)=\det A\det B$.
+
+
+     \end{list}
+     \begin{list}{\textbf{推论}}{又可以得到以下推论:}
+        \item 1 $\det\left(\lambda A\right)=\lambda^n \det A$($\lambda$为实数).
+        \item 2 $\det\left(PA\right)=\det P \det A$(P为初等矩阵,由性质1知$\det P$只能取1,k或-1).
+        \item 3 行列式某一行的的元素与\textbf{另一行}的代数余子式乘积之和为0.
+        
+     \end{list}
+
+     \begin{remark}
+        
+ 
+     由此,我们可以总结出求$n$阶行列式值的步骤:
+      \begin{itemize}
+        \item 利用以上性质和推论将行列式化为特殊形式行列式,如上三角形;
+        \item 变换过程中注意用“=”连接,与矩阵的初等变换“$\sim$”区分开.
+        \item 或者直接利用展开定理求值.
+      \end{itemize}
+
+    \end{remark}
+      \par 下面展示几种常见形式.
+      \begin{example}
+        行和相等的行列式:转化为三角形\[
+\left| \begin{matrix}
+	x&		a&		\cdots&		a\\
+	a&		x&		\cdots&		a\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	a&		a&		\cdots&		x\\
+\end{matrix} \right|\underset{c_1+c_n}{\overset{c_1+c_2\  \cdots }{=}}\left[ x+\left( n-1 \right) a \right] \left| \begin{matrix}
+	1&		a&		\cdots&		a\\
+	1&		x&		\cdots&		a\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	1&		a&		\cdots&		x\\
+\end{matrix} \right|
+\]
+\[
+\underset{r_n-r_1}{\overset{r_2-r_1\  \cdots }{=}}\left[ x+\left( n-1 \right) a \right] \left| \begin{matrix}
+	1&		a&		\cdots&		a\\
+	0&		x-a&		\cdots&		0\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	0&		0&		\cdots&		x-a\\
+\end{matrix} \right|=\left[ x+\left( n-1 \right) a \right] \left( x-a \right) ^{n-1}
+\]
+\hfill $\square$
+      \end{example}
+      \begin{example}
+        “箭”形行列式:转化为三角形\[
+\left| \begin{matrix}
+	1+a_1&		1&		\cdots&		1\\
+	1&		1+a_2&		\cdots&		1\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	1&		1&		\cdots&		1+a_n\\
+\end{matrix} \right|\left( a_1 \cdots a_n\ne 0 \right) \underset{c_n-c_1}{\overset{c_2-c_1\  \cdots }{=}}\left| \begin{matrix}
+	1+a_1&		-a_1&		\cdots&		-a_1\\
+	1&		a_2&		\cdots&		0\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	1&		0&		\cdots&		a_n\\
+\end{matrix} \right|
+\]
+\[
+\underset{c_1-\frac{1}{a_n}c_n}{\overset{c_1-\frac{1}{a_2}c_2\  \cdots }{=}}\left| \begin{matrix}
+	1+a_1\left( 1+\sum_{k=2}^n{\frac{1}{a_k}} \right)&		-a_1&		\cdots&		-a_1\\
+	0&		a_2&		\cdots&		0\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	0&		0&		\cdots&		a_n\\
+\end{matrix} \right|=a_2 \cdots a_n\left[ 1+a_1\left( 1+\sum_{k=2}^n{\frac{1}{a_k}} \right) \right] 
+\]
+\hfill $\square$
+      \end{example}
+      \begin{example}
+        直接按行(列)展开\[
+\left| \begin{matrix}
+	a&		&		1\\
+	&		\ddots&		\\
+	1&		&		a\\
+\end{matrix} \right|\overset{\text{按第}n\text{行展开}}{=}\left( -1 \right) ^{n+1}\left| \begin{matrix}
+	0&		\cdots&		1\\
+	\vdots&		\ddots&		\vdots\\
+	0&		\cdots&		0\\
+\end{matrix} \right|+a\left( -1 \right) ^{2n}\left| \begin{matrix}
+	a&		&		\\
+	&		\ddots&		\\
+	&		&		a\\
+\end{matrix} \right|
+\]
+\[
+\overset{\text{第1个行列式按第1行展开}}{=}\left( -1 \right) ^{2n+1}\left| \begin{matrix}
+	a&		&		\\
+	&		\ddots&		\\
+	&		&		a\\
+\end{matrix} \right|+a\left( -1 \right) ^{2n}\left| \begin{matrix}
+	a&		&		\\
+	&		\ddots&		\\
+	&		&		a\\
+\end{matrix} \right|=a^n-a^{n-2}
+\]
+\hfill $\square$
+      \end{example}
+      \begin{example}
+         \textbf{范德蒙德(Vandermonde)行列式}\[
+V_n=\begin{bmatrix}
+	1&		1&		\cdots&		1\\
+	x_1&		x_2&		\cdots&		x_n\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	x_1^{n-1}&		x_2^{n-2}&		\cdots&		x_n^{n-1}\\
+\end{bmatrix} =\prod_{1\le i<j\le n}^{}{\left( x_j-x_i \right)}
+\]
+\hfill $\square$       
+      \end{example}
+      \subsection{伴随矩阵}
+      \begin{definition}
+        $n$阶方阵A的每个元素的代数余子式\textbf{转置排列}成的矩阵称为A的伴随矩阵,记作$A^*$或$adj A$.
+      \end{definition}
+       \begin{list}{\textbf{性质}}{伴随矩阵具有以下性质}
+         \item 1 若A为$n$阶方阵,则有$AA^*=A^*A=|A| E$.
+         \item 2 若A可逆,$A^*=|A| A^{-1}$
+         \item 3 若A可逆,$\left(A^*\right)^{-1}=|A|^{-1}A$
+         \item 4 若A可逆,$|A^*|=|A|^{n-1}$
+         \item 5 若A可逆,$\left(A^*\right)^*=|A|^{n-2}A$
+        
+       \end{list}
+       \subsection{克拉默法则}
+       下面讨论n元线性方程组的求解.
+       \begin{theorem}
+        \textbf{克拉默(Cramer)法则}
+        \par 考虑一般n元线性方程组,其系数矩阵为A,若$A$为\textbf{方阵},则
+        \par 当$\det A \ne 0$时,方程组有唯一解\[
+x_k=\frac{\det A_k\left( b \right)}{\det A}\left( k=1,2, \cdots ,n \right) 
+\]
+    \par 其中,$
+A_k\left( b \right) 
+$指将A中第k列替换为b所得到的矩阵.
+       \end{theorem}
+       \par 利用行列式,我们可以判断数域K上n个方程的n元线性方程组有无\textbf{唯一解}的问题,但是\textbf{无法}分辨有解和无穷解的情况,也\textbf{不能}判断方程个数与未知量个数不相等的线性方程组的解的情况.要想解决以上问题,我们需要引入线性空间的概念.
+
+    
+
+    
+
+
+
+
+
+
+
+
+% 
+
+\ifx\allfiles\undefined
+\end{document}
+\fi

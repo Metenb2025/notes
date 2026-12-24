@@ -1,0 +1,33 @@
+\input{\path/package.tex}
+
+% 定理环境设置
+\input{\path/theorem1.tex}
+
+\input{\path/custom.tex}
+
+% 修改参数改变封面样式,0 默认原始封面、内置其他1、2、3种封面样式
+\def\myIndex{1}
+
+
+\ifnum\myIndex>0
+    \input{\path/cover_package_\myIndex}
+\fi
+
+\def\myTitle{线性代数}
+\def\myAuthor{Metenb}
+\def\myDateCover{2025.11}
+\def\myDateForeword{2025.11}
+\def\myForeword{前言}
+\def\myForewordText{
+
+   线性代数作为抽象代数的一种,其代数结构为:\textbf{线性空间(vector space)}+\textbf{线性映射(linear mapping)},这是线性代数的学习重点. 
+   笔记模板来源于网络,如有侵权请联系删除.
+   \\参考文献:
+   \par [1] 邱维声.高等代数.北京: 科学出版社, 2013.
+   \par [2] 马新顺,王涛,郭燕.线性代数及其应用.北京:高等教育出版社,2014.
+   \par [3] 知乎\href{https://www.zhihu.com/people/Masaki.Ryuu}{@東雲正樹}文章.
+   \par [4] 梁灿彬,周彬.微分几何入门与广义相对论.北京:科学出版社, 2006.
+   \par [5] 赵峥,刘文彪.广义相对论基础.北京:清华大学出版社,2010.
+}
+\def\mySubheading{}
+

@@ -1,0 +1,408 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+% \input{../config/cover}
+\else
+\fi
+
+% content
+\chapter{张量运算}
+\section{具有度量的线性空间、对偶线性空间}
+\subsection{内积空间与度规空间}
+前面,我们引入了内积的概念,在线性空间中定义如内积的映射,便可以得到具有特殊性质的线性空间.
+\begin{definition}
+    \textbf{内积空间}就是定义了内积运算的线性空间,内积本质上是一个人为指定的双线性映射$\left< \cdot ,\cdot \right> :V\times V\mapsto P$,该映射要满足:\par $\forall u,v,w \in V,p \in P$
+    \par (1)$\left< u,v \right> =\left< v,u \right> ^*\left( \text{取复共轭} \right) $;
+    \par (2)$\left< u+v,w \right> =\left< u,w \right> +\left< v,w \right> $;
+    \par $\left< pu,v \right> =p\left< u,v \right> $;
+    \par (3) $\left< u,u \right> \ge 0$.
+    \par 才能被称为内积运算.
+    \par 内积空间中可定义矢量u的模长$\lVert u \rVert =\left< u,u \right> $.
+\end{definition}
+\par 有了内积就可以定义标准正交基为两两内积为0且模长均为1的矢量构成的一组基底.
+\begin{definition}
+    \textbf{度规空间}就是指定了度规的线性空间,度规可被看作一个双线性映射$\eta :V\times V\mapsto P$,该映射要满足:
+    \par $\forall u,v \in V$
+    \par (1)(对称性)$\eta \left(u,v\right)=\eta \left(v,u\right)$;
+    \par (2)(非退化性)若对$\forall v \in V$均有$\eta \left(u,v\right)=0$,则$u=0$.
+    才能被称为度规.
+    \par 度规空间中我们定义矢量u的平方$u^2=\eta \left(u,u\right)$.
+    \par 附录中我们将给出度规的一般定义.
+
+\end{definition}
+\par 有了度规就以定义标准正交基为两两度规作用为0且平方均为$\pm 1$的矢量构成的一组基底.
+\par 内积空间与度规空间具有相似性,然而在复数域内,二者是不存在包含关系的.
+\subsection{对偶线性空间}
+\begin{definition}
+    域$P$上定义的线性空间$V$的\textbf{所有线性映射}$V\mapsto P$的集合记作$\operatorname{Hom}\left(V,P\right)$,它是域$P$上的一个线性空间,将$\operatorname{Hom}\left(V,P\right)$记作$V^*$,称$V^*$为$V$的\textbf{对偶线性空间},简称对偶空间.
+\end{definition}
+\par 接下来我们引入\textbf{协变(contravariant)与逆变(covariant)}的概念.
+\par 在坐标变换中以矢量为例,有些矢量做与坐标相同的变换,而有些矢量做与坐标相反的变换.我们用上、下指标来区分这些变换性质不同的矢量.
+\par 我们将位于上方的指标称为\textbf{逆变指标 (contravariant index)},用上标表示,带上标的矢量被称为\textbf{逆变矢量 (contravariant vector)},在坐标变换中其做与坐标相反的变换;位于下方的指标称为\textbf{协变指标 (covariant index)},用下标表示,带下标的矢量被称为\textbf{协变矢量 (covariant vector)},在坐标变换中其做与坐标相同的变换.
+\begin{example}
+    为了更好地理解协变指标与逆变指标,我们以平面为例.
+    \par 假设原坐标系坐标表示为$\left(x,y\right)$,现在对它做坐标变换\[u=2x,v=y\] \par 得到新坐标$\left(u,v\right)$.
+    \par 以位移矢量$\delta=\left(1,0\right)$为例,显然其在坐标变换中做与坐标相同的变换,即$\delta'=\left(2,0\right)$,这就是协变.
+    \par 以梯度$\left( \frac{\partial T}{\partial x},\frac{\partial T}{\partial y} \right) $为例,假设$\frac{\partial T}{\partial x}=1,\frac{\partial T}{\partial y}=0$,在坐标变换下\[\frac{\partial T}{\partial u}=\frac{\partial T}{\partial x}\frac{\partial x}{\partial u}=\frac{1}{2}\] \par 即梯度与做与坐标相反的变化,这就是逆变.
+    \hfill $\square$
+\end{example}
+\par 下面我们开始讨论$V$与$V^*$间的基变换.
+\par $\text{先在}V\text{中选取一组基}\left\{ e_1,e_2,\cdots ,e_n \right\} $,定义\textbf{克罗内克符号(Kronecker Symbol)}$ \delta ^i_j=\begin{cases}
+	1,\ i=j\\
+	0,\ i\ne j\\
+\end{cases} $.
+\par $\text{则我们总可以通过}e^{\mu}\left( e_{\nu} \right) =\delta ^i_j\text{得到}V^*\text{的一组基}\left\{ e^1,e^2,\cdots ,e^n \right\} ,\text{也被称为}V\text{的对偶基底,由}e^{\mu}\left( e_{\nu} \right) =\delta ^i_j\text{我们可以明显看出对偶基底是一组逆变矢量}.
+$
+\par 要证明以上内容,我们只需证明$\forall \varphi \in V^*$,都存在$\varphi =\sum_{\mu}{\varphi _{\mu}e^{\mu}}$的展开式即可.
+
+\par $\text{首先定义系数}\varphi _{\mu}=\varphi \left( e_{\mu} \right) ,\text{将}e_{\nu}\text{同时作用于}\varphi =\sum_{\mu}{\varphi _{\mu}e^{\mu}}\text{的两边}.
+$
+\par $\text{则左边}\varphi \left( e_{\nu} \right) =\varphi _{\nu},\text{右边}\sum_{\mu}{\varphi _{\mu}e^{\mu}\left( e_{\nu} \right)}=\sum_{\mu}{\varphi _{\mu}\delta ^{\mu}_{\nu}}=\varphi _{\nu},\text{等式成立}.
+$
+\par 于是我们立刻可以得到以下定理.
+
+\begin{theorem}
+    $V$与$V^*$线性同构,即$\dim V=\dim V^*$.
+\end{theorem}
+\par 同维的线性空间$V$与$V^*$间一定存在一个线性双射,称之为\textbf{同构映射}.
+\par 通过前面的$e^{\mu}\left( e_{\nu} \right) =\delta _{j}^{i}$我们便可以构建一个同构映射.显然,这个映射是我们人为规定的,不止存在一个同构映射,这些同构映射是\textbf{互相平权}的,也就是说$V$与$V^*$间不存在特殊的同构映射.
+\par 但是,$V$与$V^{**}$间存在一个最自然的同构映射.对于$u \in V,u^* \in V^*,u^{**} \in V^{**}$,定义映射$u^{**}: V^* \mapsto P$,使得对$\forall u^* \in V^*$都有$u^{**}\left(u^*\right)=u^*\left(u\right)$.由此建立起的映射是特殊的,称之为\textbf{自然同构映射}.  定义了自然同构映射后的$V^{**}$与$V$ \textbf{可被视为等价},即$u$与$u^{**}$可被视为等价.
+\par 在内积空间或度规空间中,已经存在一个同构映射.以内积空间为例,对应的$\varphi \in V^*$即为$\varphi=\left< u,\cdot \right> :V\mapsto P$,其中$u \in V$.
+\section{张量与张量积}
+\subsection{张量}
+\begin{definition}
+    定义一个数域$P$上的线性空间$V$,线性空间上的一个\textbf{(k,l)型张量(tensor)}是一个\textbf{多重线性映射}\[
+T:\underset{k\text{个}}{\underbrace{V^*\times \cdots \times V^*}}\times \underset{l\text{个}}{\underbrace{V\times \cdots \times V}}\mapsto P
+\]
+\par 对于$u_\alpha \in V,u^*_\beta \in V^*,\alpha=1,2,\cdots ,l,\beta=1,2,\cdots ,k$,$\left(k,l\right)$型张量可表示为$T_{\left( u_1,\cdots ,u_l \right)}^{\left( u^*_1,\cdots ,u^*_k \right)}
+$
+\end{definition}
+
+\begin{example}
+    下面给出几种张量.
+    \par (1)(0,1)型张量可记为$T_{\left(\cdot\right)}$,$V$上的对偶矢量就是(0,1)型张量;
+    \par (2)(1,0)型张量可记为$T^{\left(\cdot\right)}$,因为$V$与$V^{**}$等价,故$V$上的矢量就是(1,0)型张量;
+    \par (3)度规是一个(0,2)型张量.
+    \hfill $\square$
+\end{example}
+\begin{remark}
+    \textbf{单线性映射(Linear Mapping)}与\textbf{多重线性映射(Multilinear Mapping)}.
+    \par 单线性映射$L$的定义域是\textbf{一个线性空间$U$},且必须用到定义域即线性空间的\textbf{线性结构},它体现\textbf{整体线性性}:$L\left( \lambda u+\mu v \right) =\lambda L\left( u \right) +\mu L\left( v \right) $;
+    \par 多重线性映射定义域是\textbf{多个线性空间的笛卡尔积$U_1 \times U_2 \times \cdots \times U_n$},它\textbf{不要求定义域上具有线性结构},只需每个分量空间具有线性结构.因此它体现每个分量具有\textbf{相对独立}的线性性,不具备整体线性性.
+    \par 具体到张量,当$k+l=1$时,多重线性映射会退化为单线性映射.
+    \par 若想要对多个线性空间定义单线性映射,则可以用\textbf{直积}复合得到具有线性性的定义域.
+\end{remark}
+\begin{remark}
+    \textbf{直积(Direct Product)}与\textbf{笛卡尔积(Cartesian Product)}
+    \par 直积与笛卡尔积都是复合多个集合的运算,直积是对笛卡尔积的自然推广,它们都用符号$\times$表示.它们的区别在于笛卡尔积\textbf{不具备代数结构},仅仅得到有序对组成的集合;直积会\textbf{保留或引入代数结构}.
+    \par 除代数结构的区别外,笛卡尔积与直积\textbf{完全相同},它们的元素都是\textbf{有序对},各个分量\textbf{相互独立}.
+    \par 以线性空间为例,笛卡尔积仅仅得到\textbf{不具备特殊代数结构的集合},而直积可以得到一个\textbf{新的线性空间},此时$\dim\left(U \times V\right)=\dim U+\dim V$.
+    
+\end{remark}
+\par 通过投入矢量可以实现\textbf{张量的退化}.
+\begin{example}
+    下面给出几种退化张量.
+    \par (1)(2,3)型张量T若输入两个矢量则可退化为(2,1)型张量;
+    \par (2)线性映射$M:V  \mapsto V$是(1,1)型张量,因为(1,1)型张量T输入一个矢量后便可以得到(1,0)型张量,也就是得到了一个矢量.输入一个矢量得到一个矢量,这就是线性变换.
+    \hfill $\square$
+\end{example} 
+\subsection{张量积}
+\begin{definition}
+    $V$上的(k,l)型张量$T$和($k',l'$)型张量$T'$的\textbf{张量积(tensor product)}$T \otimes T'$是一个($k+k',l+l'$)型张量,定义如下\[
+T\otimes T'\left( u^1,u^2,\cdots ,u^k,u^{k+1},\cdots ,u^{k+k'};v_1,v_2,\cdots ,v_l,v_{l+1},\cdots ,v_{l+l'} \right) \] \[=T\left( u^1,\cdots ,u^k;v_1,\cdots ,v_l \right) T'\left( u^{k+1},\cdots ,u^{k+k'};v_{l+1},\cdots ,v_{l+l'} \right) 
+\]
+
+\end{definition}
+\par 以上定义表明张量积会生成一个($k+k',l+l'$)型张量$T \otimes T'$,该张量$T \otimes T'$满足:输入对应的矢量和对偶矢量后\textbf{得到的数[$T\otimes T'\left( u^1,u^2,\cdots ,u^k,u^{k+1},\cdots ,u^{k+k'};v_1,v_2,\cdots ,v_l,v_{l+1},\cdots ,v_{l+l'} \right)$]}是输入对应的矢量和对偶矢量后$T$输出的\textbf{数[$T\left( u^1,\cdots ,u^k;v_1,\cdots ,v_l \right)$]}和$T'$输出的\textbf{数[$T'( u^{k+1},$ \\ $ \cdots ,u^{k+k'};v_{l+1},\cdots ,v_{l+l'} )$]}的\textbf{乘积(定义在数域P上的乘法)}.
+\begin{remark}
+    实际上,张量积还有一种等价的定义方式.
+    \par 对于域$P$上的$m$维线性空间$V$与$n$维线性空间$W$,张量积是一个双线性映射$\otimes:V \times W \mapsto V \otimes W$,满足$\dim\left(V \otimes W\right)=\dim V\,\dim W$.
+    \par 选取$V$中的一组基$\left(v_1,v_2,\cdots ,v_m\right)$与$W$中的一组基$\left(w_1,w_1,\cdots ,w_n\right)$.
+    \par 定义集合\{$v_\alpha \otimes w_\beta \mid \alpha=1,2,\cdots ,m;\beta=1,2,\cdots ,n$\},这表示将基矢两两\textbf{任意组合},得到$mn$个基.将上述集合内元素作为新基张成的线性空间即为$V \otimes W$.
+    \par \textbf{注意}:若将$\forall \mu_k \in V,\nu_l \in W$取张量积(两两任意组合)得到集合$S=$\{$\mu_k \otimes \nu_l \mid  \mu_k \in V,\nu_l \in W$ \},则$S \neq V \otimes W$,张量积空间一般比S大得多,因为\textbf{有些张量积空间中的元素不能分解为原空间两个矢量的张量积},这些不能分解的矢量在量子力学中有特殊的物理内涵.
+\end{remark}
+\par 定义了张量积等概念后,我们就可以开始讨论\textbf{张量所处的线性空间}.
+\par 首先在$V$与$V^{**}$间定义自然同构映射,则所有$V$中矢量都是(1,0)
+型张量,所有$V^*$中矢量都是(0,1)型张量.
+\par 设$u \in V,u^* \in V^*$,则$u \otimes u^* : V \times V^* \mapsto P$ 为(1,1)型张量$T$,取$V$中基矢$e_\mu$,$V^*$中的基矢$e^\nu$,以\{$e_\mu \otimes e^\nu \mid u,v=1,2,\cdots ,n$\}中元素为基张成新的线性空间,显然该线性空间包含了所有的(1,1)型张量$T$.根据张量积定义可知,\textbf{(1,1)型张量所在的线性空间就是$V \otimes V^*$}.
+\par 即任意的(1,1)型张量$T$均可用基底展开为$T=\sum_{\mu,\nu}^{} T^\mu_\nu e_\mu \otimes e^\nu$,其中$T_\mu^\nu = T^{\left(e_\mu\right)}_{\left(e^\nu\right)}$.要证明该结论只需等式两边同时作用于$e^\theta,e_\rho$,左边结果为$T_\rho^\theta$,右边结果为$\sum_{\mu,\nu}^{} T^\mu_\nu e_\mu\left(e^\theta\right) \otimes e^\nu\left(e_\rho\right)=T_\rho^\theta$,证毕.
+\par 将以上结论推广至$\left(k,l\right)$型张量.
+\begin{theorem}
+    全体($k,l$)型张量构成的线性空间为\[
+\underset{k\text{个}}{\underbrace{V^*\otimes \cdots \otimes V^*}}\otimes \underset{l\text{个}}{\underbrace{V\otimes \cdots \otimes V}}
+\]
+
+\end{theorem}
+\section{张量指标运算}
+\subsection{约定}
+为方便讨论,我们将做出以下约定,这些约定是\textbf{人为}而\textbf{自然}的,在这些约定下讨论问题会更加简洁清楚(有些作者会采取不同的符号体系,请注意识别).
+\begin{itemize}
+    \item 对于一个线性空间$V$我们可以人为地任意取一组基$\{ e_1,e_2,\cdots ,e_n\}$,通过$e^\mu\left(e_\nu\right)=\delta_\nu^\mu$我们可以得到\textbf{唯一的对偶基矢}$\{ e^1,e^2,\cdots ,e^n\}$.选定基矢后,我们便可以对矢量、对偶矢量和张量展开系数. \par $\forall v \in V,u^* \in V^*$均可做系数展开\[v=\sum_{\mu=1}^{n} v^\mu e_\mu,u^*=\sum_{\nu=1}^{n} u_\nu e^\nu\] \par $\forall \left(k,l\right)\text{型张量}T$ \[T=\sum_{\mu \cdots \nu \rho \cdots \sigma}^{n} T^{\mu \cdots \nu}_{\rho \cdots \sigma} e_\mu \otimes \cdots \otimes e_\nu \otimes e^\rho \otimes \cdots \otimes e^\sigma\]
+    \item 约定必须有由$e^\mu\left(e_\nu\right)=\delta_\nu^\mu$生成对偶基矢. \par 约定选取内积作为$V$与$V^*$间的同构映射,要求$\left< v,\cdot \right> =v^*$,即$\left< e_\mu,\cdot \right> =e^\mu.$ \par 结合以上两个要求,这就使我们选取的内积必定能使当下的基矢\textbf{标准正交化}.
+    \item 对于$\forall v \in V,u^* \in V^*\text{约定} v\left(u^*\right)=v^{**}\left(u^*\right)=u^*\left(v\right)$.
+    \item 已知$\left< u,v \right> =\left< v,u \right> ^*$,则\[v^\mu=e^\mu\left(v\right)=\left< e_\mu,v  \right> \] \[v_\mu=e_\mu\left(v^*\right)=v^*\left(e_\mu\right)=\left<v,e^\mu  \right>  \] \par 二者只相差一个复共轭,在实数域内它们相等.
+    \item \textbf{爱因斯坦求和约定(Einstein summmation convention)} \par 一对重复的上下指标默认求和，从而略去对重复指标的求和号,这种操作被称为\textbf{指标缩并(index contraction)}.被缩并的指标被称为\textbf{哑指标(dummy index)},这种指标原则上可以用任意符号表示;与哑指标相对的概念是\textbf{自由指标(free index)}. \par 如果没有特殊说明,我们默认采用爱因斯坦求和约定.
+    \item 希腊指标使用顺序:$\mu,\nu,\rho,\sigma,\tau,\eta,\delta,\varepsilon,\lambda,\gamma$.
+
+\end{itemize}
+\subsection{简单张量间的相互作用}
+下面我们在不使用爱因斯坦求和约定的情况下讨论几类简单的张量的相互作用情况,下一节我们会将本节内容写成重复指标求和后的形式,并开始讨论更复杂的张量间的相互作用.
+\subsubsection{对偶矢量$v^*$作用于矢量$u$}
+\begin{align*}
+v^* (u) &= \sum_{\mu} v_{\mu} e^{\mu} \left( \sum_{\nu} u^{\nu} e_{\nu} \right) \\
+&= \sum_{\mu, \nu} v_{\mu} u^{\nu} e^{\mu} \left( e_{\nu} \right) \\
+&= \sum_{\mu, \nu} v_{\mu} u^{\nu} {\delta^{\mu} }_{\nu} \\
+&= \sum_{\mu} v_{\mu} u^{\mu} \in P
+\end{align*}
+\par 可写成矩阵乘法的形式.
+\[
+[v_1, \cdots, v_n] \begin{bmatrix} u^1 \\ \vdots \\ u^n \end{bmatrix} = [u^1, \cdots, u^n] \begin{bmatrix} v_1 \\ \vdots \\ v_n \end{bmatrix} = \sum_{\mu} u^\mu v_\mu.
+\]
+\par 因此$v^*\left(u\right)$可记作$v^*u$或$uv^*$.
+\subsubsection{矢量$u$作用于对偶矢量$v^*$}
+\[
+u\left( v^* \right) =v^*\left( u \right) 
+\]
+\subsubsection{(1,1)型张量$M$作用于矢量$u$}
+\begin{align*}
+M_{(u)}^{(\cdot)} &= \sum_{\mu,\nu} {M^\mu} _\nu \left( e_{\mu} \otimes e^{\nu} \right) (u) \\
+&= \sum_{\mu,\nu} {M^\mu} _\nu e_{\mu} \otimes e^{\nu} (u) \\
+&= \sum_{\mu,\nu} {M^\mu} _\nu e_{\mu} \otimes e^{\nu} \left( \sum_{\rho} u^{\rho} e_{\rho} \right) \\
+&= \sum_{\mu,\nu} {M^\mu} _\nu u^{\rho} e_{\mu} \otimes e^{\nu} \left( e_{\rho} \right) \\
+&= \sum_{\mu,\nu} {M^\mu} _\nu u^{\rho} e_{\mu} \delta_{\rho}^{\nu} \\
+&= \sum_{\mu,\nu} {M^\mu} _\nu u^{\nu} e_{\mu} \in V
+\end{align*}
+\par 可写成矩阵乘法的形式.${M^\mu} _\nu$分量按照左行右列的形式展开成矩阵.
+\[
+\begin{bmatrix}
+{M^1}_1 & \cdots & {M^1}_n \\
+\vdots & \ddots & \vdots \\
+{M^n}_1 & \cdots & {M^n}_n
+\end{bmatrix}
+\begin{bmatrix}
+u^1 \\
+\vdots \\
+u^n
+\end{bmatrix}
+=
+\begin{bmatrix}
+\sum_{\nu} {M^1}_\nu u^\nu \\
+\vdots \\
+\sum_{\nu} {M^\mu}_\nu u^\nu
+\end{bmatrix}
+= \sum_{\mu,\nu} {M^\mu}_\nu u^\nu e_\mu
+\]
+\par 若对${M^\mu} _\nu$取转置便可得到${\left(M^T\right)_\nu} ^\mu$,得
+\begin{gather*}
+\left[ u^1, \cdots, u^n \right]
+\begin{bmatrix}
+{\left( M^{\mathrm{T}} \right)_1}^1 & \cdots & {\left( M^{\mathrm{T}} \right)_1}^n \\
+\vdots & \ddots & \vdots \\
+{\left( M^{\mathrm{T}} \right)_n}^1 & \cdots & {\left( M^{\mathrm{T}} \right)_n}^n
+\end{bmatrix}
+= \sum_{\mu,\nu} u^\nu {\left( M^{\mathrm{T}} \right)_\nu}^\mu e_\mu 
+= \sum_{\mu,\nu} {M^\mu}_\nu u^\nu e_\mu \quad 
+\end{gather*}
+
+\par 矢量$u$的形式取决于它怎么展开,它本身并不改变,因此$M^{\left(\cdot\right)}_{\left(u\right)}$可记作$Mu=\left(Mu\right)^T=u^T M^T=u M^T$.
+\subsubsection{(0,2型张量$M$作用于矢量$u$)}
+\begin{align*}
+    M_{(u,\cdot)} &=\sum_{\mu, \nu}^{} M_{\mu \nu} e^{\mu} (u) \otimes e^{\nu}
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\rho} e^{\mu} (e_{\rho}) \otimes e^{\nu}
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\rho} {\delta^\mu}_\rho e^{\nu}
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\mu} e^{\nu} \in V^*
+\end{align*}
+\begin{align*}
+    M_{(\cdot,u)} &=\sum_{\mu, \nu}^{} M_{\mu \nu} e^{\mu}  \otimes e^{\nu} (u)
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\rho} e^{\mu}  \otimes e^{\nu} (e_{\rho})
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\rho} {\delta^\nu}_\rho e^{\mu}
+    \\ &=\sum_{\mu,\nu,\rho}^{} M_{\mu \nu} u^{\nu} e^{\mu} \in V^*
+\end{align*}
+\par 可写成矩阵乘法的形式.
+\[
+\left[ u^1,\cdots,u^n \right]
+\begin{bmatrix}
+M_{11} & \cdots & M_{1n} \\
+\vdots & \ddots & \vdots \\
+M_{n1} & \cdots & M_{nn}
+\end{bmatrix}
+= \sum_{\mu,\nu} u^\nu M_{\nu\mu} e^\mu = \sum_{\mu,\nu} M_{\nu\mu} u^\nu e^\mu .
+\]
+\par 因此$M_{\left(u,\cdot\right)}$可记作$u M$.
+\[
+\begin{bmatrix}
+M_{11} & \cdots & M_{1n} \\
+\vdots & \ddots & \vdots \\
+M_{n1} & \cdots & M_{nn}
+\end{bmatrix}
+\begin{bmatrix}
+u^1 \\
+\vdots \\
+u^n
+\end{bmatrix}
+=
+\begin{bmatrix}
+\sum_{\nu} M_{1\nu} u^\nu \\
+\vdots \\
+\sum_{\nu} M_{n\nu} u^\nu
+\end{bmatrix}
+= \sum_{\mu,\nu} M_{\mu\nu} u^\nu e^\mu .
+\]
+\par 因此$M_{\left(\cdot,u\right)}$可记作$M u$.
+\subsection{重复指标求和约定与张量积}
+下面是前面涉及到的计算式.\\
+$
+\begin{cases}
+v^* = \sum\limits_{\mu} v_\mu e^\mu,\ u = \sum\limits_{\mu} u^\mu e_\mu \\[6pt]
+v^*\left(u\right) = \langle v, u \rangle = \sum\limits_{\mu} v_\mu u^\mu = v^* u \in P \\[6pt]
+v^*\left(u\right) = \langle v, u \rangle = \sum\limits_{\mu} u^\mu v_\mu = u v^* \in P \\[6pt]
+u\left(v^*\right) \equiv v^*\left(u\right) \in P
+\end{cases}
+$
+\\
+$
+\begin{cases}
+M = \sum\limits_{\mu,\nu} {M^\mu}_\nu e_\mu \otimes e^\nu,\ u = \sum\limits_{\mu} u^\mu e_\mu \\[6pt]
+M_{\left(u\right)}^{\left(\cdot\right)} = \sum\limits_{\mu,\nu} {M^\mu}_\nu u^\nu e_\mu = M u \in V \\[6pt]
+M_{\left(u\right)}^{\left(\cdot\right)} = \sum\limits_{\mu,\nu} {\left(M^\mathrm{T}\right)_\nu}^\mu u^\nu e_\mu = u M^\mathrm{T} \in V \\[6pt]
+\left(M u\right)^\rho = M u \left(e^\rho\right) = \sum\limits_{\mu,\nu} {M^\mu}_\nu u^\nu e_\mu \left(e^\rho\right) = \sum\limits_{\nu} {M^\rho}_\nu u^\nu
+\end{cases}
+$
+\\
+$
+\begin{cases}
+M = \sum\limits_{\mu,\nu} M_{\mu\nu} e^\mu \otimes e^\nu,\ u = \sum\limits_{\mu} u^\mu e_\mu \\[6pt]
+M_{\left(u, \cdot\right)} = \sum\limits_{\mu,\nu} M_{\mu\nu} u^\mu e^\nu = u M \in V^* \\[6pt]
+M_{\left(u, \cdot\right)} = \sum\limits_{\mu,\nu} \left(M^\mathrm{T}\right)_{\nu\mu} u^\mu e^\nu = M^\mathrm{T} u \in V^* \\[6pt]
+M_{\left(\cdot, u\right)} = \sum\limits_{\mu,\nu} M_{\mu\nu} u^\nu e^\mu = M u \in V^* \\[6pt]
+M_{\left(\cdot, u\right)} = \sum\limits_{\mu,\nu} \left(M^\mathrm{T}\right)_{\nu\mu} u^\nu e^\mu = u M^\mathrm{T} \in V^* \\[6pt]
+\left(u M\right)_\rho = u M \left(e_\rho\right) = \sum\limits_{\mu,\nu} M_{\mu\nu} u^\mu e^\nu \left(e_\rho\right) = \sum\limits_{\mu} M_{\mu\rho} u^\mu \\[6pt]
+\left(M u\right)_\rho = M u \left(e_\rho\right) = \sum\limits_{\mu,\nu} M_{\mu\nu} u^\nu e^\mu \left(e_\rho\right) = \sum\limits_{\nu} M_{\rho\nu} u^\nu
+\end{cases}
+$
+\par 将以上计算式写成爱因斯坦求和约定下的形式.\\
+$
+\begin{cases}
+v^* = v_\mu e^\mu,\ u = u^\mu e_\mu \\[4pt]
+v^*\left(u\right) = \langle v, u \rangle = v_\mu u^\mu = v^* u \in P
+\end{cases}
+$
+\\
+$
+\begin{cases}
+M = {M^\mu}_{\nu} e_\mu \otimes e^\nu,\ u = u^\mu e_\mu \\[4pt]
+M_{\left(u\right)}^{\left(\cdot\right)} = {M^\mu}_{\nu} u^\nu e_\mu = M u \in V \\[4pt]
+\left(M u\right)^\mu = {M^\mu}_{\nu} u^\nu
+\end{cases}
+$
+\\
+$
+\begin{cases}
+M = M_{\mu\nu} e^\mu \otimes e^\nu,\ u = u^\mu e_\mu \\[4pt]
+M_{\left(u, \cdot\right)} = M_{\mu\nu} u^\mu e^\nu = u M \in V^* \\[4pt]
+M_{\left(\cdot, u\right)} = M_{\mu\nu} u^\nu e^\mu = M u \in V^* \\[4pt]
+\left(u M\right)_\nu = M_{\mu\nu} u^\mu \\[4pt]
+\left(M u\right)_\mu = M_{\mu\nu} u^\nu
+\end{cases}
+$
+\par \textbf{注:}
+\begin{itemize}
+    \item 缩并后结果的系数若上面有$m$个指标,下面有$n$个指标,则结果为一个$\left(m,n\right)$型张量.
+    \item 根据指标平衡的原则,我们可以随时补上分量基矢得到张量,因此我们不再写出张量本身,而是用分量表示张量.由此上式还可被进一步化简. \\ $
+\begin{cases}
+v \to v_\mu,\ u \to u^\mu \\[4pt]
+vu = v_\mu u^\mu = u^\mu v_\mu \in P
+\end{cases}
+$ \\$
+\begin{cases}
+M \to {M^\mu}_{ \nu},\ u \to u^\mu \\[4pt]
+Mu \to {M^\mu}_{ \nu} u^\nu,\ Mu \in V
+\end{cases}
+$\\ $
+\begin{cases}
+M \to M_{\mu\nu},\ u \to u^\mu \\[4pt]
+uM \to M_{\mu\nu} u^\mu,\ uM \in V^* \\[4pt]
+Mu \to M_{\mu\nu} u^\nu,\ Mu \in V^*
+\end{cases}
+$
+    \item 若要将张量缩并翻译为矩阵,就必须遵循指标接力原则. \par 以$M_{\mu \nu} u^\mu$为例,它可以被写作$uM$,因为此时重复指标$\mu$被接上了;同时它也可以被写作$\left(M^T\right)_{\nu \mu} u^\mu$,即$M^T u$.
+\end{itemize}
+    \par \textbf{张量相互作用的表示}:张量间的作用只需将指标缩并即可表示.
+    \begin{example}
+        (0,2)型张量$M$作用于(2,0)型张量$N$.
+        \[M \to M_{\mu \nu},N \to N^{\mu \nu}\]
+        \\ 四种作用方式:$M_{\mu \nu} N^{\nu \rho},M_{\mu \nu} N^{\mu \rho}=\left(M^T\right)_{\nu \mu} N^{\mu \rho}, N^{\rho \mu} M_{\mu \nu},M_{\mu \nu} N^{\rho \nu}=N^{\rho \nu} \left(M^T\right)_{\nu \mu}$.
+        \\ 也就是依次匹配指标.
+        \hfill $\square$
+
+    \end{example}
+    \par 张量也可以自缩并,例如$T \to {T^{\mu \nu}}_{\rho \sigma \tau}$ ,自缩并即 $ {T^{\mu \nu}}_{\rho \nu \tau} = {M^\mu}_{\rho \tau}$,这对应于张量的退化.
+    \\ \textbf{张量积的表示}:张量间的作用用缩并表示,不缩并就表示张量积.
+    \begin{example}
+        $\left({M^\mu}_{\nu \rho} e_\mu \otimes e^\nu \otimes e^\rho\right)\otimes \left(N^{\mu \nu} e_\mu \otimes e_\nu\right) = {M^\mu}_{\nu \rho} N^{\sigma \tau}$.
+        \hfill $\square$
+    \end{example}
+    \begin{remark}
+        指标的结构是\textbf{绝对固定}的.
+        \par 以$M \to {M^\mu}_\nu$为例,${\left(M^T\right)_\nu}^\mu$与${\left(M^T\right)^\mu}_\nu$的结构不同,二者不能混淆.若想处理后面的结构,必须通过指标升降将其转化为其他形式.
+    \end{remark}
+
+\subsection{度规升降指标}
+在一般空间中,无穷小距离的平方被称为\textbf{线元(line element)},通常记为$\diff s^2$.将勾股定理推广到无穷小距离,则线元总是可以表示为坐标微分的二次型 \[ \diff s^2=g_{\mu \nu}  \diff x^\mu  \diff x^\nu\] 
+\begin{example}
+    2维欧氏空间
+    \par 取直角坐标$\{ x^1,x^2\}$.
+    \[\diff s^2=\left( \diff x^1\right)^2+\left( \diff x^2\right)^2=\begin{bmatrix}
+	 \diff x^1&		 \diff x^2\\
+\end{bmatrix} \begin{bmatrix}
+	1&		0\\
+	0&		1\\
+\end{bmatrix} \left[ \begin{array}{c}
+	 \diff x^1\\
+	 \diff x^2\\
+\end{array} \right] =\delta _{\mu \nu} \diff x^{\mu} \diff x^{\nu}
+\]
+\par 取极坐标$\{ r ,\theta \}$.
+\[ \diff s^2=\left(\diff r\right)^2+r^2\left(\diff \theta\right)^2=\begin{bmatrix}
+	\diff r&		\diff \theta\\
+\end{bmatrix} \begin{bmatrix}
+	1&		0\\
+	0&		r^2\\
+\end{bmatrix} \left[ \begin{array}{c}
+	\diff r\\
+	\diff \theta\\
+\end{array} \right] =g_{\mu \nu} \diff x^{\mu} \diff x^{\nu}
+\]
+\hfill $\square$
+\end{example}
+\par 通过以上例子,我们定义坐标微分二次型的系数为\textbf{度规(metric)}.显然度规是一个(0,2)型张量,且具有以下性质:
+\begin{itemize}
+    \item 非退化:$\det g_{\mu \nu} \neq 0$;
+    \item 对称性:$g_{\mu \nu}=g_{\nu \mu}.$
+\end{itemize}
+\par 给定度规后,我们可以定义\textbf{逆度规(inverse metric)}$g^{\mu \nu}$
+\[g^{\mu \rho}g_{\rho \nu}={\delta^\mu}_\nu\]
+\par 利用度规,我们可以实现\textbf{指标升降}.
+\par 比如对于任意张量$T \to {T^{\mu \cdots \nu}}_{\rho \cdots \sigma}$
+\[ {T^{\mu \cdots }}_{\nu \rho \cdots \sigma}=\eta_{\tau \nu} {T^{\mu \cdots \tau}}_{\tau \cdots \sigma}\]
+\[
+{T^{\mu \cdots \nu \rho}}_{\cdots \sigma}=\eta^{\tau \rho} {T^{\mu \cdots \nu}}_{\rho \cdots \sigma}
+\]
+
+\subsection{对偶空间对应的伴随对象}
+我们约定将任意对象$M$在其对偶空间中的对应的伴随对象记为$M^\dagger$或$M^*$,$M^\dagger$表示复内积空间下的情况,$M^*$表示度规空间下的情况.
+
+\section{并矢}
+\par 在电动力学中我们会接触\textbf{并矢(dyad)}的概念.所谓的并积运算,其实就是张量积运算.两个矢量做并积运算的结果就是并矢,通常来说它是一个(0,2)型张量.
+\par 在电动力学中,通常我们可以将并积运算视作一个列向量点积一个行向量,并将并矢视作一个矩阵.
+
+
+
+
+
+
+\ifx\allfiles\undefined
+\end{document}
+\fi

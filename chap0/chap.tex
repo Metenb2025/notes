@@ -1,0 +1,148 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+% \input{../config/cover}
+\else
+\fi
+
+% 内容
+\newpage
+    \chapter{线性方程组}
+
+    本章主要介绍如何通过高斯(Gauss)消元法利用矩阵解线性方程组.
+
+    \section{Gauss消元法与矩阵的基本概念}
+    \subsection{线性方程组的消元法及其等价变形}
+    \begin{definition}
+     一般线性方程组是指形式为\[
+\begin{cases}
+	a_{11}x_1+a_{12}x_2+ \cdots +a_{1n}x_n=b_1\\
+	a_{21}x_1+a_{22}x_2+ \cdots +a_{2n}x_n=b_2\\
+	 \cdots \  \cdots \  \cdots \  \cdots \\
+	a_{m1}x_1+a_{m2}x_2+ \cdots +a_{mn}x_n=b_m\\
+\end{cases} 
+\]
+    \par 的方程组.
+\end{definition}
+    \par 如果右端常数项$b_i$均为零,则称方程组为\textbf{齐次线性方程组};反之,则称为\textbf{非齐次线性方程组}.
+    \par Gauss消元法的基本思路:通过等价变形将线性方程组转化为同解的另一个容易求解的线性方程组.
+    线性方程组有三种等价变形
+    \begin{itemize}
+        \item 互换两个方程;
+        \item 倍乘变形;
+        \item 倍加变形.
+    \end{itemize}
+
+    \subsection{矩阵及其初等变换}
+    \begin{definition}
+        设m,n是正整数,由$m \times n$个数$a_{ij}\left(i=1,2, \cdots ,m;j=1,2, \cdots ,n\right)$排成的一个m行n列的矩形阵列\[
+    \begin{bmatrix}
+	a_{11}&		a_{12}&		\cdots&		a_{1n}\\
+	a_{21}&		a_{22}&		\cdots&		a_{2n}\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	a_{m1}&		a_{m2}&		\cdots&		a_{mn}\\
+    \end{bmatrix} \]
+    称为一个$m$行$n$列\textbf{矩阵(Matrix)},简称$m \times n$矩阵,记作$A=\left( a_{ij} \right) _{m\times n}$或$A=\left( a_{ij} \right)$,其中$a_{ij}$是位于第$i$行第$j$列的元素,称为矩阵的$\left(i,j\right)$元素,同时矩阵也可以记作$A_{m \times n}$.
+    \end{definition}
+    \par 特殊类型矩阵
+    \begin{itemize}
+        \item 方阵:$m=n$的矩阵;
+        \item 实矩阵:元素全为实数的矩阵;
+        \item 复矩阵:元素均为复数的矩阵;
+        \item 零矩阵:元素全为零的矩阵,记作\textbf{0};
+        \item 同型矩阵:形状相同的矩阵;
+        \item 相等矩阵:对应元素完全相等的同型矩阵,记作$A=B$;
+        \item 系数矩阵:由线性方程组各未知量前系数构成的矩阵;
+        \item 增广矩阵:由线性方程组各未知量前系数以及右端常数构成的矩阵.
+    \end{itemize}
+    \begin{definition}
+        矩阵的初等行(列)变换是对一个矩阵施行下列3类变换:
+        \begin{itemize}
+            \item 互换两行(列):记作$r_i\leftrightarrow r_j\left( c_i\leftrightarrow c_j \right) $
+            \item 行(列)倍乘互换:记作$kr_i$($kc_i$)
+            \item 行(列)倍加互换:记作$r_i+kr_j$($c_i+kc_j$)
+        \end{itemize}
+        \par 矩阵的初等行变换和初等列变换,统称为矩阵的初等变换.
+    \end{definition}
+    \par 一个矩阵$A$经过\textbf{有限次}初等行(列)变换后得到一个新矩阵$B$,称$A$与$B$行(列)等价,记作$A \overset{r}{\sim} B$($A \overset{c}{\sim} B$),统称为等价,记作$A \sim B$.
+    \par 矩阵的等价关系具有以下\textbf{性质}:
+    \begin{itemize}
+        \item 自反性:$A \sim A$;
+        \item 对称性:若$A \sim B$,则$B \sim A$;
+        \item 传递性:若$A \sim B,B \sim C,$则$A \sim C$.
+    \end{itemize}
+    \par \textbf{注} \begin{itemize}
+        \item 若两个线性方程组对应的增广矩阵\textbf{行等价},则它们\textbf{同解};
+        \item 对矩阵进行初等变换时要按照从上到下的顺序在等价符号上(下)注明操作步骤.
+    \end{itemize}
+
+    \section{利用矩阵解线性方程组}
+    \subsection{矩阵在解线性方程组中的应用}
+    \begin{definition}
+        矩阵的\textbf{行阶梯形}满足以下条件,
+        \begin{itemize}
+            \item \textbf{非零行}(包含非零元素的行)在所有零行之上.\par 非零行的非零首元(该行中最左边的非零元素)称为\textbf{先导元},其所在的列称为\textbf{先导列};
+            \item 先导元所在的列位于前一行先导元的后面;
+            \item 先导元所在列的下方元素全为零;
+        \end{itemize}
+        \par 若行阶梯形还满足以下条件,则称之为\textbf{行最简形}:
+        \begin{itemize}
+            \item 先导元均为1;
+            \item 先导元是其对应先导列的唯一非零元素.
+        \end{itemize}
+    \end{definition}
+    \begin{definition}
+        对于矩阵$A$,我们定义
+        \begin{itemize}
+            \item \textbf{主元位置}:$A$中对应于它的阶梯形中先导元的位置;
+            \item \textbf{主元列}:$A$的含有主元位置的列;
+            \item \textbf{主元}:在主元位置上的非零元素
+        \end{itemize}
+    \end{definition}
+    \par 根据以上定义,我们可以立即得到:$A$的第一个主元列就是它的最左边的非零列,其主元位置在该列顶端.
+    \begin{theorem}
+        $A$的主元位置和行最简形由$A$唯一确定.
+    \end{theorem}
+    \par 将矩阵化为行阶梯形的步骤
+    \begin{itemize}
+        \item 确定主元位置,通过行交换使主元位置上的元素非零;
+        \item 利用行倍加将主元下的元素化为零(一般使用第一行)
+        \item 重复上述操作直至化为行阶梯形
+    \end{itemize}
+    \begin{definition}
+        矩阵$A$的\textbf{秩}是其对应阶梯形的非零行的个数,记作$\operatorname{rank}\left(A\right)$或$R\left(A\right)$.
+    \end{definition}
+    \begin{remark}
+        矩阵A的秩为零当且仅当$A=\textbf{0}$.
+    \end{remark}
+    \par 由定义可知,$R\left( A_{m\times n} \right) \le \min \left\{ m,n \right\} $.若线性方程组的系数矩阵、增广矩阵分别为A、B=(A,b),则$R\left( A \right) \le R\left( B \right) =R\left( A,b \right) $.
+    
+    \subsection{线性方程组的解}
+   
+    一般线性方程组的解可能有以下3种情况出现:
+    \begin{itemize}
+        \item 唯一解
+        \item 无解
+        \item 无穷多解
+    \end{itemize}
+    \par 若方程组无解,则称该方程组\textbf{不相容},否则称为\textbf{相容}的.
+    \par 同时由线性组合的无穷性可知,若线性方程组有2个(及以上)的解,则它有无穷多解.
+    \par 利用矩阵我们可以判别线性方程组解的情况
+    \begin{theorem}
+        线性方程组解的判别定理
+        \par 设$n$元线性方程组的系数矩阵和增广矩阵分别为$A$及$\left(A.b\right)$,$A$为$m \times n$矩阵,则有
+        \begin{itemize}
+            \item$ n$元线性方程组\textbf{相容}当且仅当其\textbf{增广矩阵的最右边列不是主元列},此时有$R\left(A\right)=R\left(A,b\right)$
+            \item 若$n$元线性方程组相容,\par 唯一解:$R\left(A\right)=R\left(A,b\right)=n$,此时不存在\textbf{自由变量}(非主元列变量);\par 无穷解:$R\left(A\right)=R\left(A,b\right)=r<n$,此时\textbf{基本变量}(主元列变量)数为$r$,自由变量数为$n-r$.
+            \item 对于$n$元\textbf{齐次}线性方程组,其恒有零解;\par 只有零解:$R\left(A\right)=n$ \par 有非零解:$R\left(A\right)<n$
+        \end{itemize}
+    \end{theorem}
+
+
+% 
+
+\ifx\allfiles\undefined
+\end{document}
+\fi

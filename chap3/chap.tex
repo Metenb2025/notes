@@ -1,0 +1,369 @@
+\ifx\allfiles\undefined
+\documentclass[12pt, a4paper, oneside, UTF8]{ctexbook}
+\def\path{../config}
+\input{../config/_config}
+\begin{document}
+% \input{../config/cover}
+\else
+\fi
+
+% ##########
+
+\chapter{本征值与本征矢、二次型}
+\section{本征值与本征矢、本征子空间}
+% \subsection{概念}
+\begin{definition}
+    设A为\textbf{$n$阶方阵},若存在数$\lambda$和n维\textbf{非零}向量x使得\[Ax=\lambda x\] \par 则称数$\lambda$为A的\textbf{本征值},x为A对应于$\lambda$的\textbf{本征矢}.
+\end{definition}
+\begin{definition}
+    设$A$的一个本征值为$\lambda_0$,则线性方程组$\left(A-\lambda_0E\right)x=0$的所有解的集合(即$\lambda_0$对应的所有本征矢及零向量的集合),也即$A-\lambda_0E$的零空间,被称为$A$关于$\lambda_0$的\textbf{本征子空间}.
+\end{definition}
+\par 本征值、本征矢又被称为特征值、特征向量.
+\par 本征值与本征矢可以这样理解:矢量x经过A的线性映射后得到的矢量Ax与x共线.
+\par 由定义式可知:$\left(A-\lambda E\right)x=0$.该方程有非零解的充分必要条件是系数行列式$\det\left(A- \lambda E\right)=0$.上式称为A的\textbf{本征方程},$\det\left(A- \lambda E\right)$称为A的\textbf{本征多项式}.显然$n$阶方阵A在复数域内有n个本征值.
+\par 用本征方程求A的本征矢时,要注意本征矢不为0,即要求基础解系前的系数不全为零.
+\par 由上述内容很容易得到:三角形矩阵的本征值是其主对角线元素.
+\begin{theorem}
+    若$\lambda$为A的本征值,则
+    \par (1)A可逆时,$\lambda^{-1}$是$A^{-1}$的本征值;
+    \par (2)$P\left( A \right) =a_0E+a_1A+\cdots +a_mA^m$是关于矩阵A的多项式,则$P\left(\lambda\right)$是$P\left(A\right)$的本征值.
+\end{theorem}
+\begin{theorem}
+    $n$阶方阵$A$的本征值为:$\lambda_1,\lambda_2,\cdots,\lambda_n$.
+    \par (1)$\lambda_1+\lambda_2+\cdots+\lambda_n=a_{11}+a_{22}+\cdots+a_{nn}$;
+    \par (2)$\det A=\lambda_1 \lambda_2 \cdots \lambda_n$.
+\end{theorem}
+\begin{theorem}
+    $n$阶方阵$A$的本征值为:$\lambda_1,\lambda_2,\cdots,\lambda_n$,$p_1,p_2,\cdots,p_n$是与之对应的本征矢,若$\lambda_1,\lambda_2,\cdots,\lambda_n$各不相等,则$p_1,p_2,\cdots,p_n$线性无关.
+\end{theorem}
+\begin{proof}
+    下面我们来证明定理4.1.3.
+    \par 设$x_1p_1+x_2p_2+\cdots+x_np_n=0,x_1,x_2,\cdots,x_n$为一组数.
+    \par 在上式两侧乘$A$,根据$Ap_k=\lambda_kp_k$,得
+    \par $x_1\lambda_1p_1+x_2\lambda_2p_2+\cdots+x_n\lambda_np_n=0$
+    \par 按上面的规则,在等式两侧乘$A^{k-1}$,我们便能得到$x_1\lambda_1^{k-1} p_1+x_2\lambda_2^{k-1} p_2+\cdots+x_n\lambda_n^{k-1} p_n=0$,上述过程可以表示为
+\[
+\left[ \begin{matrix}
+	x_1p_1&		x_2p_2&		\cdots&		x_n\\
+\end{matrix}p_n \right] \left[ \begin{matrix}
+	1&		\lambda _1&		\cdots&		\lambda _1^{k-1}\\
+	1&		\lambda _2&		\cdots&		\lambda _2^{k-1}\\
+	1&		\vdots&		\ddots&		\vdots\\
+	1&		\lambda _n&		\cdots&		\lambda _n^{k-1}\\
+\end{matrix} \right] =0
+\]
+由Vandermonde行列式可知,\[\det 
+\begin{bmatrix}
+	1&		\lambda _1&		\cdots&		\lambda _1^{k-1}\\
+	1&		\lambda _2&		\cdots&		\lambda _2^{k-1}\\
+	1&		\vdots&		\ddots&		\vdots\\
+	1&		\lambda _n&		\cdots&		\lambda _n^{k-1}\\
+\end{bmatrix} =\prod_{i,j}^{} \left(x_i -x_j\right)\left(i > j\right) \neq 0
+\]
+\par 故该矩阵可逆,又因为本征矢均为非零向量,则必有\[x_1=x_2=\cdots=x_n=0\] \par 即$p_1,p_2,\cdots,p_n$线性无关. 
+\par  Q.E.D.
+
+\end{proof}
+% \subsection{本征子空间}
+\section{矩阵的相似对角化}
+\begin{definition}
+    设$A,B$均为$n$阶方阵,若有可逆矩阵$P$,使$P^{-1}AP=B$,则称$A$与$B$\textbf{相似}.对$A$进行的这种变换被称为对$A$进行\textbf{相似变换},$P$被称为把$A$换成$B$的\textbf{相似变换矩阵}.
+\end{definition}
+\par 若$A$与$B$相似,则$B$也与$A$相似(记$Q=P^{-1}$即证).
+\begin{theorem}
+    若$n$阶方阵$A,B$相似,则它们对应的本征多项式、本征值均相同(\textbf{它的逆命题为假命题}).
+\end{theorem}
+\begin{theorem}
+    若$n$阶方阵$A,B$相似,多项式$f\left(x\right)=a_0+a_1x+a_2x^2+\cdots+a_nx^m$,则$f\left(A\right)$与$f\left(B\right)$相似.
+\end{theorem}
+\begin{definition}
+    (\textbf{相似对角化})
+    \par 如果矩阵$A$相似于\textbf{对角矩阵},即存在\textbf{可逆矩阵$P$}和\textbf{对角矩阵$\Lambda$},使得$P^{-1}AP=\Lambda$,则称$A$可\textbf{对角化}.
+\end{definition}
+\begin{definition}
+    设$\lambda_0$为$A$的一个本征值,$\lambda_0$作为本征方程根的重数称为本征值$\lambda_0$的\textbf{代数重数},记作$m_{\lambda_0}$;$\lambda_0$的本征子空间$\operatorname{Nul}\left(A-\lambda E\right)$的维数称为本征值$\lambda_0$的\textbf{几何重数},记作$\rho_{\lambda_0}$.
+\end{definition}
+\par 利用矩阵的相似对角化原理,我们可以求矩阵的本征值和快速求幂.
+\par 为了确定$P$与$\Lambda$的形式,我们作如下讨论:
+\par 设$n$阶方阵$A$可对角化,则存在$P=\left(p_1,p_2,\cdots,p_n\right),\Lambda=\begin{bmatrix}
+	\lambda _1&		&		\\
+	&		\ddots&		\\
+	&		&		\lambda _n\\
+\end{bmatrix} $,使得\[A\left(p_1,p_2,\cdots,p_n\right)=\left(p_1,p_2,\cdots,p_n\right)\begin{bmatrix}
+	\lambda _1&		&		\\
+	&		\ddots&		\\
+	&		&		\lambda _n\\
+\end{bmatrix} \] \[\left(Ap_1,Ap_2,\cdots,Ap_n\right)=\left(p_1\lambda_1,p_2\lambda_2,\cdots,p_n\lambda_n\right)\]
+\par 由此我们显然可以得到$\lambda_1,\lambda_2,\cdots,\lambda_n$为$A$的本征值,$p_1,p_2,\cdots,p_n$为本征值对应的本征矢,此处需\textbf{注意}本征值与本征矢的顺序\textbf{一一对应}的.
+\par 我们还可以得到对角化的判定定理.
+\begin{theorem}
+    (对角化定理)
+    $n$阶方阵$A$可对角化的充分必要条件是$A$有$n$个\textbf{线性无关}的本征矢,即$A$的$n$个本征值\textbf{互不相等}.
+\end{theorem}
+\par 若$A$存在相等的本征值,则$A$\textbf{不一定}可对角化,进一步地,可以按照以下定理判定其能否对角化.
+\begin{theorem}
+    对任意的$n$阶方阵$A$,设其\textbf{相异}的$p$个本征值为$\lambda_1,\lambda_2,\cdots,\lambda_p$,则
+    \par (1)$\rho_{\lambda_k} \leq m_{\lambda_k},1 \leq k \leq p$;
+    \par (2)矩阵$A$可对角化的充分必要条件是$\rho_{\lambda_k} = m_{\lambda_k},1 \leq k \leq p$.
+\end{theorem}
+\begin{remark}
+    综合地,我们可按以下步骤判定方阵$A$能否对角化.
+    \begin{itemize}
+        \item 若$\lambda_k$无重根,则$A$可对角化;
+        \item 若$\lambda_k$存在重根,且$\rho_{\lambda_k} = m_{\lambda_k},1 \leq k \leq p$,则$A$可对角化,反之$A$不可对角化.
+    \end{itemize}
+\end{remark}
+\par 判定$A$可对角化后,我们便可按之前的讨论求得$P,\Lambda$.
+\begin{remark}
+    可相似对角化的方阵$A$相似对角化步骤.
+    \par (1)求方阵$A$的本征值及其对应的本征矢;
+    \par (2)写出可逆阵$P$与对角阵$\Lambda$.
+\end{remark}
+\section{实对称矩阵}
+\subsection{实对称矩阵的正交对角化}
+实对称矩阵$A$即为满足元素$\left(a_{ij}\right)$均为实数且$A=A^T$的方阵.
+\begin{theorem}
+    设$A$为$n$阶实对称矩阵,则$A$的\textbf{不同}本征值对应的本征矢是\textbf{正交的}.
+\end{theorem}
+\begin{proof}
+    设$\lambda_1,\lambda_2$为$A$的不同本征值,$p_1,p_2$为其对应的本征矢,则有 \[\lambda_1 p_1^T p_2 =\left(\lambda_1 p_1\right)^T p_2 =\left(A p_1\right)^T p_2 = p_1^T A^T p_2 =p_1 \left(A p_2\right) =\lambda_2 p_1^T p_2\]
+    \[ \left(\lambda_1 - \lambda_2\right) p_1^T p_2=0\]
+    \par 即$p_1^T p_2=0$
+
+    \par Q.E.D.
+\end{proof}
+\begin{definition}
+    (\textbf{正交对角化})
+    \par 设$A$为$n$阶方阵,若存在一个\textbf{正交矩阵$P$},使得$P^{-1}AP$为\textbf{对角矩阵},则称矩阵$A$可\textbf{正交对角化}.
+\end{definition}
+\par 显然,正交对角化是条件更加苛刻的相似对角化的一种,它要求$P$正交,即$P^{-1}=P^T$.仿照上一节对相似对角化的讨论,我们可以得到以下定理.
+\begin{theorem}
+    (实对称矩阵的谱定理)
+    \par 设$A$为$n$阶实对称矩阵,则
+    \par (1)$A$的本征值均为实数;
+    \par (2)不同本征值对应的本征子空间相互正交;
+    \par (3)\textbf{$A$可正交对角化}(充分必要条件);
+    \par (4)$\lambda$为$A$的本征方程的$k$重根,$m_\lambda=\rho_\lambda$,其对应的本征子空间的维数为$k$.
+\end{theorem}
+\par 求$P$与$\Lambda$时,$\Lambda$的求法不变;求$P$时需要将每个本征矢$p_k$单位化、正交化得到$\eta_k$.
+\begin{remark}
+    实对称矩阵$A$正交对角化步骤.
+    \par (1)求$A$的本征值及其对应的本征矢;
+    \par (2)将重根对应的本征矢正交化;
+    \par (3)将所有本征矢单位化;
+    \par (4)写出$\Lambda$和$P$.
+\end{remark}
+\subsection{谱分解}
+对$n$阶实对称矩阵$A$作正交对角化,可以得到$A=P \Lambda P^{-1}=P \Lambda P^T$.设对应于本征值$\lambda_1,\lambda_2,\cdots,\lambda_n$的标准正交本征矢分别为$\eta_1,\eta_2,\cdots,\eta_n$,则\[
+A=\begin{bmatrix}
+	\eta _1&		\eta _2&		\cdots&		\eta _n\\
+\end{bmatrix} \begin{bmatrix}
+	\lambda _1&		&		&		\\
+	&		\lambda _2&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		\lambda _n\\
+\end{bmatrix} \left[ \begin{array}{c}
+	\eta _1^T\\
+	\eta _2^T\\
+	\vdots\\
+	\eta _n^T\\
+\end{array} \right] =\lambda _1\eta _1\eta _1^T+\lambda _2\eta _2\eta _2^T+\cdots +\lambda _n\eta _n\eta _n^T
+\].
+\par 这就是$A$的谱分解.
+\begin{definition}
+    设$A$为$n$阶实对称矩阵,对应于本征值$\lambda_1,\lambda_2,\cdots,\lambda_n$的标准正交本征矢分别为$\eta_1,\eta_2,\cdots,\eta_n$,则$A$有表达式\[A=\lambda _1\eta _1\eta _1^T+\lambda _2\eta _2\eta _2^T+\cdots +\lambda _n\eta _n\eta _n^T ,
+\] \par 称为$A$的\textbf{谱分解}.
+\end{definition}
+\section{二次型}
+\subsection{二次型及其标准形}
+\begin{definition}
+    含有$n$个变量$x_1,x_2,\cdots,x_n$的\textbf{二次齐次函数}\[
+f\left( x_1,x_2,\cdots ,x_n \right) =a_{11}x_1^2+\cdots +a_{nn}x_n^2+2a_{12}x_1x_2+\cdots +2a_{1n}x_1x_n+\cdots +2a_{n-1,n}x_{n-1}x_n
+\]
+称为\textbf{二次型}.
+\par 当$a_{ij}$为复数时,$f$称为\textbf{复二次型};当$a_{ij}$为实数时,$f$称为\textbf{实二次型}.
+\par 只含平方项的二次型$f$称为二次型的\textbf{标准形(法式)}.若标准形的系数只取1,-1和0,称$f$为二次型的\textbf{规范形}.
+\end{definition}
+\par 二次型可被\textbf{矩阵化}.\\
+\par 设$x=\left[ \begin{array}{c}
+	x_1\\
+	x_2\\
+	\vdots\\
+	x_n\\
+\end{array} \right] 
+$,
+$A=\begin{bmatrix}
+	a_{11}&		a_{12}&		\cdots&		a_{1n}\\
+	a_{21}&		a_{22}&		\cdots&		a_{2n}\\
+	\vdots&		\vdots&		\ddots&		\vdots\\
+	a_{n1}&		a_{n2}&		\cdots&		a_{nn}\\
+\end{bmatrix} 
+,a_{ij}=a_{ji}\left(i,j=1,2,\cdots,n\right)$, \\
+\par 则$f\left(x\right)=f\left(x_1,x_2,\cdots,x_n\right)=x^T A x$.
+\par 显然$A$是一个对称矩阵,则二次型与对称矩阵间存在\textbf{一一对应}关系.称对称矩阵$A$为二次型$f$的矩阵,称$f$为对称矩阵$A$的二次型,$A$的秩称为二次型$f$的秩.
+\par 对称矩阵$A$的主对角线元素为平方项系数,其他元素$a_{ij} \left(i \neq j\right)$是交叉项$x_{ij}$系数的一半.
+\par 显然,二次型$f$的矩阵为\textbf{对称矩阵},二次型$f$的标准形的矩阵为\textbf{对角阵}.
+\subsection{矩阵的合同}
+\begin{definition}
+    设$A,B$为$n$阶方阵,若存在\textbf{可逆矩阵}$C$,使$B=C^T A C$,称$A,B$ \textbf{合同}.若存在可逆矩阵$C$,使得$C^T A C$为\textbf{对角阵},称$A$可\textbf{合同对角化}.
+\end{definition}
+\par 若方阵$A,B$合同,它们具有以下性质.
+\par (1)$R\left(A\right)=R\left(B\right)$;
+\par (2)若$A$为对称矩阵,则$B$也为对称矩阵;
+\par 进行变量替换使二次型的基本运算方式.对于$f\left(x\right)=x^T A x$,令$x=Cy$,得到$f\left(x\right)=y^T \left(C^T A C\right)y$,称$x=Cy$为\textbf{合同变换}.
+\par 截至目前,我们已经学习了等价变换、相似变换、正交变换与合同变换等变换.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{4.4.2.png}
+\caption{线性代数中相关变换的关系图}
+\label{fig:fig1}
+\end{figure}
+
+\par 显然,通过合同变换,我们可以将二次型化为标准形.
+\begin{theorem}
+    (主轴定理)
+    \par 任给二次型$f=x^T A x$,总有\textbf{正交变换}$x=Py$,使$f$化为标准形\[
+f=\lambda _1y_1^2+\lambda _2y_2^2+\cdots +\lambda _ny_n^2=\textbf{y}^T\Lambda \textbf{y}
+\]
+\par 其中$\lambda_1,\lambda_2,\cdots,\lambda_n$为矩阵$A$的本征值,$P$是矩阵$A$正交对角化过程中的正交矩阵.
+
+
+\end{theorem}
+\begin{remark}
+    二次型化为标准形步骤.
+    \par (1)写出二次型的矩阵$A$;
+    \par (2)对对称矩阵$A$作正交对角化,得到$\Lambda,P$;
+    \par (3)求得正交变换$x=Py$及标准形.
+\end{remark}
+\begin{corollary}
+    总存在可逆变换$x=Cz$,使\[
+f\left( z \right) =z_1^2+\cdots +z_p^2-\cdots -z_r^2
+\]
+\par 为规范形.
+\end{corollary}
+\begin{proof}
+    先通过正交变换$x=Py$得到标准形$f=\lambda _1y_1^2+\lambda _2y_2^2+\cdots +\lambda _ny_n^2=\textbf{y}^T\Lambda \textbf{y}$.若二次型$f$的秩为$r$,则它有$r$个不为0的本征值,令\[
+K=\begin{bmatrix}
+	k_1&		&		&		\\
+	&		k_2&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		k_n\\
+\end{bmatrix} ,\text{其中}k_i=\begin{cases}
+	\frac{1}{\sqrt{\left| \lambda _i \right|}},\text{　}i\leq r\\
+	0,\text{　　　}i>r\\
+\end{cases} ,
+\]
+\par 变换$y=Kz$可将$f\left(Py\right)$化为\[f\left(PKz\right)=z^T\left(K^T \Lambda K\right)z,K^T \Lambda K=\begin{bmatrix}
+	\frac{\lambda _1}{\left| \lambda _1 \right|}&		&		&		&		&		&		\\
+	&		\ddots&		&		&		&		&		\\
+	&		&		\frac{\lambda _r}{\left| \lambda _r \right|}&		&		&		&		\\
+	&		&		&		0&		&		&		\\
+	&		&		&		&		\ddots&		&		\\
+　　　　&		&		&		&		&		0&		\\
+\end{bmatrix} 
+\]
+\par 记$C=PK$,则可逆变换$x=Cz$将二次型$f$化为了规范形.
+    \par Q.E.D.
+\end{proof}
+\begin{remark}
+    二次型化为规范形步骤.
+    \par (1)根据二次型化为标准形的步骤得到本征值、本征矢和$P$等;
+    \par (2)写出$K$,得到变换$x=PKz$,根据本征值符号写出$K^T \Lambda K$.
+\end{remark}
+\begin{theorem}
+    (惯性定理)
+    \par 任意一个秩为$r$的实二次型均可化为规范形,且规范形\textbf{唯一}.
+\end{theorem}
+\par 引入惯性指数的概念.
+\begin{definition}
+    在秩为$r$的实二次型的标准形或规范形中,\textbf{正平方项的个数}$p$称为\textbf{正惯性指数},\textbf{负平方项的个数}$r-p$称为\textbf{负惯性指数},他们的差$2p-r$称为\textbf{符号差}.
+    \par 实二次型的惯性指数就是实二次型对应的实对称矩阵的惯性指数.
+\end{definition}
+\par 对于实对称矩阵,我们可以通过正惯性指数判断它们是否合同.
+\begin{theorem}
+    设$A,B$为$n$阶\textbf{实对称矩阵},则$A,B$合同的充分必要条件是$R\left(A\right)=R\left(B\right)$且$A,B$有相同的正惯性指数(符号差).
+\end{theorem}
+\section{正定二次型与正定矩阵}
+\begin{definition}
+    设实二次型$f\left(x_1,x_2,\cdots,x_n\right)=x^T A x$.如果对于任意的实矢量$x=\left(x_1,x_2,\cdots,x_n\right)^T \neq 0$,
+    \par (1)$f=x^T A x>0$,则称$f$是\textbf{正定}的;
+    \par (2)$f=x^T A x<0$,则称$f$是\textbf{负定}的;
+    \par (3)$f=x^T A x \ge 0$,且等号可被取到,则称$f$是\textbf{半正定}的;
+    \par (4)$f=x^T A x \leq 0$,且等号可被取到,则称$f$是\textbf{半负定}的;
+    \par (5)若$f$不符合以上任何一条要求,则称$f$是\textbf{不定}的.
+    \par 若实二次型$f$是正定(负定、半正定、半负定)的,则称其对应的实对称矩阵是正定(负定、半正定、半负定)的.
+\end{definition}
+
+\par \textbf{注意}:若给定$A$为正定(负定、半正定、半负定)矩阵,则必有$A$为对称矩阵. \par 同时应特别注意$x$是\textbf{非零}矢量.
+\par 下面,我们来讨论正定二次型与正定矩阵的判定方法.首先,我们需要引入一些概念.
+\begin{definition}
+    $n$阶方阵$A$的第$i_1,i_2,\cdots,i_k$行与第$i_1,i_2,\cdots,i_k$列构成的子式称为$A$的\textbf{$k$阶主子式}.若满足$i_1=1,i_2=2,\cdots,i_k=k$,则称该子式为$A$的\textbf{$k$阶顺序主子式},记作$\Delta_k$.
+\end{definition}
+\begin{theorem}
+    (正定二次型(矩阵)判定定理)
+    \par 实二次型$f\left(x_1,x_2,\cdots,x_n\right)=x^T A x$是正定的,仅需满足下列条件中的一条
+    \par (1)对任意实矢量$x$均有$f=x^T A x >0$;
+    \par (2)$\forall 1 \leq k \leq n,\Delta_k >0$(特别的,若$\forall 1 \leq k \leq n,\left(-1\right)^k \Delta_k <0$,则$f$为负定的);
+    \par (3)$f$的正惯性指数为$n$(特别的,若$f$的负惯性指数为$n$,则其为负定的);
+    \par (4)$A$的本征值均大于0(由此我们可以推得若$f$是正定的,则$\det A>0$,$\operatorname{tr}A>0$);
+    \par (5)$A$与$E_n$合同,即存在$n$阶可逆实矩阵$U$使得$A=U^T U$.
+\end{theorem}
+\par 在应用中,(1)主要用于涉及到矩阵间运算的证明题;(2)常用于给出了具体结构的矩阵.(3)与(4)等价,且由它们可推出正定矩阵行列式$\det A>0$.
+\begin{proof}
+    下面我们来证明(5).
+    \par 先证明必要性.
+
+        \[A =P\begin{bmatrix}
+	\lambda _1&		&		&		\\
+	&		\lambda _2&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		\lambda _n\\
+\end{bmatrix} P^T
+=P\begin{bmatrix}
+	\sqrt{\lambda _1}&		&		&		\\
+	&		\sqrt{\lambda _2}&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		\sqrt{\lambda _n}\\
+\end{bmatrix} P^TP\begin{bmatrix}
+	\sqrt{\lambda _1}&		&		&		\\
+	&		\sqrt{\lambda _2}&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		\sqrt{\lambda _n}\\
+\end{bmatrix} P^T\]
+
+    \par $\text{令}U=P\begin{bmatrix}
+	\sqrt{\lambda _1}&		&		&		\\
+	&		\sqrt{\lambda _2}&		&		\\
+	&		&		\ddots&		\\
+	&		&		&		\sqrt{\lambda _n}\\
+\end{bmatrix} P^T,\text{则}U\text{为}n\text{阶可逆实矩阵,且有}A=U^TU$
+\par 再证明充分性.
+\par $
+f\left( x \right) =x^TAx=x^T\left( U^TU \right) x=\left( Ux \right) ^TUx=\left< Ux,Ux \right> 
+$ \par
+$
+\text{对}\forall x\ne 0,U\text{可逆,}Ux\ne 0,\text{则}f>0,\text{即$f$正定.}
+$
+\par Q.E.D.
+\end{proof}
+\begin{corollary}
+    若实对称矩阵$A$为正定阵,则它的主对角线元素不为0.
+\end{corollary}
+\begin{proof}
+    只需依次取$x$为标准正交基的顺序分量,即可得出结论.
+    \par Q.E.D.
+\end{proof}
+
+
+
+
+
+
+
+
+% #########
+
+\ifx\allfiles\undefined
+\end{document}
+\fi
